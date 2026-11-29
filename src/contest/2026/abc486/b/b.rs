@@ -3,10 +3,18 @@
 fn main() {
     input! {
         n: usize,
-        xs: [i64; n],
+        m: usize,
+        a_s: [i64; n],
+        xys: [(i64, i64); m],
     }
-    let ans = -2_i64;
-    println!("{}", ans);
+    let mut set = a_s.iter().copied().collect::<BTreeSet<_>>();
+
+    for (x, y) in xys {
+        set.remove(&x);
+        set.insert(y);
+    }
+    let ans = set.iter().copied().collect_vec();
+    print_vec_1line(&ans);
 }
 
 #[cfg(test)]

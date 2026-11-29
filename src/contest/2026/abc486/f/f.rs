@@ -2,11 +2,18 @@
 // #[fastout]
 fn main() {
     input! {
-        n: usize,
-        xs: [i64; n],
+        t: usize
     }
-    let ans = -2_i64;
-    println!("{}", ans);
+
+    for _ in 0..t {
+        input! {
+            n: usize,
+            m: usize,
+            abs: [(i64, i64); n],
+        }
+        let ans = -2_i64;
+        println!("{}", ans);
+    }
 }
 
 #[cfg(test)]

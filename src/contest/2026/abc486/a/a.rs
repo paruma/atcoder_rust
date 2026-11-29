@@ -3,10 +3,22 @@
 fn main() {
     input! {
         n: usize,
-        xs: [i64; n],
+        xs: Chars,
     }
-    let ans = -2_i64;
-    println!("{}", ans);
+    let ans = xs
+        .iter()
+        .copied()
+        .map(|ch| {
+            if ch == 'A' {
+                "Alpha"
+            } else if ch == 'B' {
+                "Bravo"
+            } else {
+                "Charlie"
+            }
+        })
+        .collect_vec();
+    print_vec_1line(&ans);
 }
 
 #[cfg(test)]

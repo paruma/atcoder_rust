@@ -3,9 +3,26 @@
 fn main() {
     input! {
         n: usize,
-        xs: [i64; n],
+        k: usize,
+        xs: Chars,
     }
-    let ans = -2_i64;
+
+    let mut yss: Vec<Vec<char>> = vec![vec![]; k];
+
+    for i in 0..n {
+        yss[i % k].push(xs[i]);
+    }
+
+    let ans = yss
+        .iter()
+        .map(|ys| {
+            ys.iter()
+                .copied()
+                .dedup_with_count()
+                .filter(|(_, ch)| *ch == 'o')
+                .count()
+        })
+        .sum::<usize>();
     println!("{}", ans);
 }
 
