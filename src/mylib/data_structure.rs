@@ -4,6 +4,7 @@ pub mod bucket_multiset;
 pub mod default_hash_map;
 pub mod dsu;
 pub mod fenwick_tree;
+pub mod heapless;
 pub mod ix;
 pub mod offset_vec;
 pub mod queue;
