@@ -33,12 +33,12 @@
 
 これらは人間が使うことを想定していて、AIエージェントが使うことは想定していません。
 
-- `contest.py`: 指定したコンテスト・問題用のディレクトリ作成とファイル配置を自動化し、`Cargo.toml` 用の定義を出力します。
-- `script.sh`: `oj test` や提出、ビルド・実行などの頻用コマンドをエイリアス（`ojt`, `ojs`, `exe` 等）として提供します（`source script.sh` で使用）。
+- `tools/contest.py`: 指定したコンテスト・問題用のディレクトリ作成とファイル配置を自動化し、`Cargo.toml` 用の定義を出力します。
+- `tools/script.sh`: `oj test` や提出、ビルド・実行などの頻用コマンドをエイリアス（`ojt`, `ojs`, `exe` 等）として提供します（`source tools/script.sh` で使用）。
 
 #### 共用
 
-- `snippet.sh`: `cargo snippet` で mylib のスニペットを生成し、VSCode 用スニペットファイルに出力します。
+- `tools/snippet.sh`: `cargo snippet` で mylib のスニペットを生成し、VSCode 用スニペットファイルに出力します。
 
 ### 1.4. 環境
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 # example
-# ./contest.py abc206 b c
+# ./tools/contest.py abc206 b c
 
 import os
 import shutil
@@ -10,7 +10,7 @@ import argparse
 
 def get_args():
     description='コンテスト用のファイル生成'
-    epilog='例: python contest.py abc312 a b c d e'
+    epilog='例: python tools/contest.py abc312 a b c d e'
 
     parser = argparse.ArgumentParser(description=description, epilog=epilog)
     parser.add_argument('contest_name', type=str)

@@ -10,7 +10,7 @@ https://atcoder.jp/users/paruma184
 
 
 ```sh
-sh snippet.sh
+sh tools/snippet.sh
 ```
 
 ## oj の使い方
@@ -25,7 +25,7 @@ source .venv/bin/activate
 以下を実行すると、ojt, ojs などの oj 補助ツールが使える。
 
 ```sh
-source script.sh
+source tools/script.sh
 ```
 
 ## oj でのログイン方法
