@@ -4,22 +4,22 @@
 # ///
 import argparse
 import os
+import subprocess
+import sys
+from contextlib import suppress
 from pathlib import Path
 
 
 def find_std_lib_root() -> Path | None:
+    """Rust の標準ライブラリのソースディレクトリを探す。"""
     # Use rustc to find the sysroot
-    try:
-        import subprocess
-
+    with suppress(OSError, subprocess.CalledProcessError):
         sysroot = subprocess.check_output(
             ["rustc", "--print", "sysroot"], text=True
         ).strip()
         base_path = Path(sysroot) / "lib/rustlib/src/rust/library"
         if base_path.exists():
             return base_path
-    except Exception:
-        pass
 
     # Fallback to RUSTUP_HOME env var or default ~/.rustup
     rustup_home = (
@@ -89,7 +89,7 @@ def main() -> None:
         print(result)
     else:
         print(f"NOT FOUND: {args.crate_name}")
-        exit(1)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

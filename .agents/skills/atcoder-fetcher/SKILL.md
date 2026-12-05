@@ -14,19 +14,19 @@ Execute the corresponding Python script using `uv run`.
 ### Fetching a Problem Statement
 
 ```bash
-uv run .claude/skills/atcoder-fetcher/scripts/fetch_problem.py <URL>
+uv run .agents/skills/atcoder-fetcher/scripts/fetch_problem.py <URL>
 ```
 
 ### Fetching an Editorial
 
 ```bash
-uv run .claude/skills/atcoder-fetcher/scripts/fetch_editorial.py <URL>
+uv run .agents/skills/atcoder-fetcher/scripts/fetch_editorial.py <URL>
 ```
 
 ### Listing Editorials for a Problem
 
 ```bash
-uv run .claude/skills/atcoder-fetcher/scripts/list_editorials.py <URL>
+uv run .agents/skills/atcoder-fetcher/scripts/list_editorials.py <URL>
 ```
 
 ## URL Construction Rules

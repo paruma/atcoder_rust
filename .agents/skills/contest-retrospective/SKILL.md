@@ -63,7 +63,7 @@ grep -rl 'let ans: i64 = -2' src/contest/YYYY/abcXXX/
 
 ## 注意点
 
-- BTree について言及する場合は `.gemini/knowledge/btree.md` を読んでください
+- BTree について言及する場合は [BTree の調査メモ](references/btree.md) を読んでください
 - iter の代わりに into_iter を勧める必要はありません。
 - 一度作成したレポートをユーザの指示を下に再編集する場合は、元々記載の内容を簡略化してはいけない。
 - i64::MAX などでの初期化は誤って参照した際にすぐ気付ける値である。そのため、i64::MAX を 0 などにする提案は不要

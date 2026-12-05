@@ -10,7 +10,7 @@ Rust の内部実装や依存ライブラリの仕様を確認するために、
 ## ワークフロー
 
 1. **ソース場所の特定**:
-  - `python3 .claude/skills/rust-lib-reader/scripts/locate_rust_source.py <クレート名>` を実行して、そのクレートのベースディレクトリを取得します。
+  - `python3 .agents/skills/rust-lib-reader/scripts/locate_rust_source.py <クレート名>` を実行して、そのクレートのベースディレクトリを取得します。
   - 入力例: `std`, `core`, `alloc`, `itertools`, `ac-library-rs`
   - **重要**: 標準ライブラリ（std, core, alloc）のソースが見つからない場合は、`rustup component add rust-src` を実行してソースコードをインストールしてください。
 

@@ -1,9 +1,12 @@
 # /// script
-# requires-python = ">=3.13"
+# requires-python = ">=3.15"
 # dependencies = [
 #     "beautifulsoup4",
 #     "requests",
 # ]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 
 import argparse
@@ -116,14 +119,16 @@ def _parse_editorial_item(li: Tag, base_url: str) -> _EditorialMetadata | None:
     link = li.find(
         "a",
         href=lambda x: (
-            x and "/editorial/" in x and x.rstrip("/").split("/")[-1].isdigit()
+            isinstance(x, str)
+            and "/editorial/" in x
+            and x.rstrip("/").split("/")[-1].isdigit()
         ),
     )
     if not link:
         return None
 
     href = link.get("href")
-    if not href:
+    if not isinstance(href, str) or not href:
         return None
     full_url = urljoin(base_url, href)
 
@@ -156,7 +161,7 @@ def _parse_editorial_item(li: Tag, base_url: str) -> _EditorialMetadata | None:
 
 def _group_by_sections(
     elements: list[Tag],
-) -> Generator[tuple[str, list[Tag]], None, None]:
+) -> Generator[tuple[str, list[Tag]]]:
     """問題見出し(h3)とその下に続く解説リスト(li)を、問題ラベルごとにグループ化する。
 
     Args:

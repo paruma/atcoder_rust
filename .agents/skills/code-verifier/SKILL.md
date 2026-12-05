@@ -10,8 +10,8 @@ description: このスキルでは、テスト、リンターなどのコード�
 ### The Verification Flow
 
 1.  **統合検証スクリプトの実行**
-    - コマンド: `python3 .claude/skills/code-verifier/scripts/verify_lib.py <パス>`
-    - 例 (ファイルパス): `python3 .claude/skills/code-verifier/scripts/verify_lib.py src/mylib/data_structure/segtree_lib/lazy_segtree.rs`
+    - コマンド: `python3 .agents/skills/code-verifier/scripts/verify_lib.py <パス>`
+    - 例 (ファイルパス): `python3 .agents/skills/code-verifier/scripts/verify_lib.py src/mylib/data_structure/segtree_lib/lazy_segtree.rs`
     - **Note**: ファイルパスを指定すると自動的に内部でモジュールパスに変換されます。
 
 2.  **スクリプトによる検証内容**

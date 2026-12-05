@@ -26,7 +26,7 @@ description: Python スクリプト（.py）の作成・修正・リファクタ
 - 例:
   ```python
   # /// script
-  # requires-python = ">=3.13"
+  # requires-python = ">=3.15"
   # dependencies = [
   #   "requests",
   #   "beautifulsoup4",

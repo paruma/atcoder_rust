@@ -7,7 +7,6 @@ lcov.info
 
 .env
 
-.gemini/tmp
 .claude/tmp
 
 /tools/bin/rustfmt
