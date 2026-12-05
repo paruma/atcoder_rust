@@ -19,16 +19,20 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
-    "jupyterlab>=4.1.6",
-    "ruff>=0.4.4",
-    "bpython>=0.25",
-    "ptpython>=3.0.30",
+    "ruff>=0.17.6",
     "aclogin>=0.2.1",
     "online-judge-tools>=11.5.1",
     # AtCoder のメモリ表記変更(MB->MiB)によるパースエラー対応 (PR #173)
     "online-judge-api-client @ git+https://github.com/online-judge-tools/api-client.git@refs/pull/173/head",
+    "ty>=0.0.112",
 ]
 
 [tool.uv]
 exclude-newer = "7 days"
 package = false
+
+[tool.ty.src]
+include = ["tools"]
+
+[tool.ty.environment]
+extra-paths = ["tools/fetch_problems"]

@@ -3,20 +3,20 @@
 # example
 # ./tools/contest.py abc206 b c
 
+import argparse
 import os
 import shutil
-import argparse
 
 
 def get_args():
-    description='コンテスト用のファイル生成'
-    epilog='例: python tools/contest.py abc312 a b c d e'
+    description = "コンテスト用のファイル生成"
+    epilog = "例: python tools/contest.py abc312 a b c d e"
 
     parser = argparse.ArgumentParser(description=description, epilog=epilog)
-    parser.add_argument('contest_name', type=str)
-    parser.add_argument('task_name_list', nargs='*')
-    parser.add_argument('--year', type=str, default='2026')
-    parser.add_argument('--only_toml', action='store_true')
+    parser.add_argument("contest_name", type=str)
+    parser.add_argument("task_name_list", nargs="*")
+    parser.add_argument("--year", type=str, default="2026")
+    parser.add_argument("--only_toml", action="store_true")
 
     return parser.parse_args()
 
@@ -29,14 +29,14 @@ def make_files(contest_dir_path: str, problems: list[str]):
         os.mkdir(contest_dir_path)
 
     for problem in problems:
-        problem_dir_path = f'{contest_dir_path}/{problem}'
+        problem_dir_path = f"{contest_dir_path}/{problem}"
         if not os.path.exists(problem_dir_path):
             os.mkdir(problem_dir_path)
 
     # ソースコードの準備(ファイルのコピー)
-    template_file_path: str = 'src/contest/template.rs'
+    template_file_path: str = "src/contest/template.rs"
     for problem in problems:
-        dst_file_path = f'{contest_dir_path}/{problem}/{problem}.rs'
+        dst_file_path = f"{contest_dir_path}/{problem}/{problem}.rs"
         if not os.path.exists(dst_file_path):
             shutil.copy(template_file_path, dst_file_path)
 
@@ -59,11 +59,11 @@ def main():
     year: str = args.year
 
     if not args.only_toml:
-        make_files(f'src/contest/{year}/{contest_name}', problems)
+        make_files(f"src/contest/{year}/{contest_name}", problems)
 
     # cargo.tomlコードの出力
     print_toml(contest_name, problems)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

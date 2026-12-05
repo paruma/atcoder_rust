@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.13"
+# requires-python = ">=3.15"
 # dependencies = []
 #
 # [tool.uv]
@@ -17,7 +17,6 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-
 
 # ---------------------------------------------------------------------------
 # Data classes
@@ -244,9 +243,8 @@ def cmd_test(args: argparse.Namespace) -> None:
     bin_suffix: str = args.b or info.task
     config = BuildConfig(is_release=args.r, bin_suffix=bin_suffix)
 
-    if not Path("test").is_dir():
-        if not run_download(info):
-            sys.exit(1)
+    if not Path("test").is_dir() and not run_download(info):
+        sys.exit(1)
 
     root = get_repo_root()
     cargo_cmd = build_cargo_cmd(config, info)
@@ -267,7 +265,7 @@ def cmd_test(args: argparse.Namespace) -> None:
         print("\033[33mWARNING: デバッグ出力が残ってる\033[0m")  # 黄色で警告
 
 
-def cmd_submit(args: argparse.Namespace) -> None:  # noqa: ARG001
+def cmd_submit(args: argparse.Namespace) -> None:
     """submit サブコマンドのハンドラ。oj submit を実行する。
 
     Args:
@@ -281,7 +279,7 @@ def cmd_submit(args: argparse.Namespace) -> None:  # noqa: ARG001
     )
 
 
-def cmd_download(args: argparse.Namespace) -> None:  # noqa: ARG001
+def cmd_download(args: argparse.Namespace) -> None:
     """download サブコマンドのハンドラ。oj download を実行する。
 
     Args:
