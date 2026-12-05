@@ -29,7 +29,7 @@
 開発を補助するためのスクリプト群です。これらは人間が使うことを想定していて、AIエージェントが使うことは想定していません。
 
 - `tools/contest.py`: 指定したコンテスト・問題用のディレクトリ作成とファイル配置を自動化し、`Cargo.toml` 用の定義を出力します。
-- `tools/script.sh`: `oj test` や提出、ビルド・実行などの頻用コマンドをエイリアス（`ojt`, `ojs`, `exe` 等）として提供します（`source tools/script.sh` で使用）。
+- `tools/shell.sh`: `oj test` や提出、ビルド・実行などの頻用コマンドをエイリアス（`ojt`, `ojs`, `exe` 等）として提供します（`source tools/shell.sh` で使用）。
 
 ### 1.4. 本リポジトリにおける生成AIの役割
 

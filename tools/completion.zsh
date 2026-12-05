@@ -1,5 +1,5 @@
 # completion.zsh
-# `tools/script.sh` が読み込む zsh 補完定義。
+# `tools/shell.sh` が読み込む zsh 補完定義。
 
 _atcoder_rs_suffixes() {
     local -a rs_files suffixes

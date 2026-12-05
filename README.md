@@ -25,7 +25,7 @@ source .venv/bin/activate
 以下を実行すると、ojt, ojs などの oj 補助ツールが使える。
 
 ```sh
-source tools/script.sh
+source tools/shell.sh
 ```
 
 ## oj でのログイン方法

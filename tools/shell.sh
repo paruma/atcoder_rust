@@ -2,7 +2,7 @@
 
 # AtCoder 開発補助ツール
 #
-# リポジトリルートで `source tools/script.sh` を実行すると、oj test (ojt) や
+# リポジトリルートで `source tools/shell.sh` を実行すると、oj test (ojt) や
 # oj submit (ojs)、ビルド・実行 (exe) などのコマンドが現在のシェルで利用可能になります。
 # ロジックの実体は atcoder_tool.py に集約されています。
 
