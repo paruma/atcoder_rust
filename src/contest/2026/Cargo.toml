@@ -1623,3 +1623,31 @@ path = "abc486/f/f.rs"
 [[bin]]
 name = "abc486_g"
 path = "abc486/g/g.rs"
+
+[[bin]]
+name = "abc487_a"
+path = "abc487/a/a.rs"
+
+[[bin]]
+name = "abc487_b"
+path = "abc487/b/b.rs"
+
+[[bin]]
+name = "abc487_c"
+path = "abc487/c/c.rs"
+
+[[bin]]
+name = "abc487_d"
+path = "abc487/d/d.rs"
+
+[[bin]]
+name = "abc487_e"
+path = "abc487/e/e.rs"
+
+[[bin]]
+name = "abc487_f"
+path = "abc487/f/f.rs"
+
+[[bin]]
+name = "abc487_g"
+path = "abc487/g/g.rs"
