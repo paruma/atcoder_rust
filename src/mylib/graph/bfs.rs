@@ -323,8 +323,8 @@ pub mod bfs_ix {
     /// let bounds = Bounds::new(Pos::new(0, 0), Pos::new(w - 1, h - 1));
     /// let res = bfs_arbitrary(
     ///     bounds,
-    ///     |pos| {
-    ///         pos.around4_pos_iter()
+    ///     |cur| {
+    ///         cur.around4_pos_iter()
     ///             .filter(|&next| bounds.in_range(next) && grid[next] == '.')
     ///     },
     ///     [Pos::new(0, 0)],
@@ -383,8 +383,8 @@ pub mod bfs_ix {
     /// let bounds = Bounds::new(Pos::new(0, 0), Pos::new(w - 1, h - 1));
     /// let res = bfs_with_restore_arbitrary(
     ///     bounds,
-    ///     |pos| {
-    ///         pos.around4_pos_iter()
+    ///     |cur| {
+    ///         cur.around4_pos_iter()
     ///             .filter(|&next| bounds.in_range(next) && grid[next] == '.')
     ///     },
     ///     [Pos::new(0, 0)],
@@ -455,8 +455,8 @@ pub mod bfs_ix {
     /// let bounds = Bounds::new(Pos::new(0, 0), Pos::new(w - 1, h - 1));
     /// let order = bfs_order_arbitrary(
     ///     bounds,
-    ///     |pos| {
-    ///         pos.around4_pos_iter()
+    ///     |cur| {
+    ///         cur.around4_pos_iter()
     ///             .filter(|&next| bounds.in_range(next) && grid[next] == '.')
     ///     },
     ///     [Pos::new(0, 0)],
@@ -518,8 +518,8 @@ pub mod bfs_ix {
     /// let bounds = Bounds::new(Pos::new(0, 0), Pos::new(w - 1, h - 1));
     /// let reachable = bfs_reachable_arbitrary(
     ///     bounds,
-    ///     |pos| {
-    ///         pos.around4_pos_iter()
+    ///     |cur| {
+    ///         cur.around4_pos_iter()
     ///             .filter(|&next| bounds.in_range(next) && grid[next] == '.')
     ///     },
     ///     [Pos::new(0, 0)],
@@ -574,8 +574,8 @@ mod tests {
         let bounds = Bounds::new(Pos::new(0, 0), Pos::new(2, 2));
         let res = bfs_arbitrary(
             bounds,
-            |pos| {
-                pos.around4_pos_iter()
+            |cur| {
+                cur.around4_pos_iter()
                     .filter(|&next| bounds.in_range(next) && grid[next] == '.')
             },
             [Pos::new(1, 0)],
