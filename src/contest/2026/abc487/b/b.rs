@@ -2,10 +2,28 @@
 // #[fastout]
 fn main() {
     input! {
-        n: usize,
-        xs: [i64; n],
+        a: f64,
+        b: f64,
     }
-    let ans = -2_i64;
+
+    let ans = if b >= 2.0 * a {
+        -1
+    } else {
+        let mut cnt = 0;
+        let mut cur = a;
+        let mut sum = 0.0;
+
+        loop {
+            cnt += 1;
+            sum += cur;
+            if sum >= b {
+                break;
+            }
+            cur /= 2.0;
+        }
+        cnt
+    };
+
     println!("{}", ans);
 }
 

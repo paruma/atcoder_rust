@@ -5,7 +5,7 @@ fn main() {
         a: f64,
         b: f64,
     }
-    let ans = if a * 2.54 > b {"A"}else{"B"};
+    let ans = if a * 2.54 > b { "A" } else { "B" };
     println!("{}", ans);
 }
 
