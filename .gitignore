@@ -9,4 +9,4 @@ lcov.info
 
 .claude/tmp
 
-/tools/bin/rustfmt
+/tools/bin/
