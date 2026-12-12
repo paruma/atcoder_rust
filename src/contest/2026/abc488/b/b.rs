@@ -2,11 +2,10 @@
 // #[fastout]
 fn main() {
     input! {
-        n: usize,
-        xs: [i64; n],
+        xs: Chars,
     }
-    let ans = -2_i64;
-    println!("{}", ans);
+    let ans = xs.iter().copied().unique().collect_vec();
+    print_chars(&ans);
 }
 
 #[cfg(test)]

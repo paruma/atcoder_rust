@@ -2,11 +2,13 @@
 // #[fastout]
 fn main() {
     input! {
-        n: usize,
-        xs: [i64; n],
+        xs: Chars,
+        ys: Chars,
+        zs: Chars,
     }
-    let ans = -2_i64;
-    println!("{}", ans);
+
+    let ans = xs.contains(&zs[0]) && ys.contains(&zs[1]);
+    print_yesno(ans);
 }
 
 #[cfg(test)]

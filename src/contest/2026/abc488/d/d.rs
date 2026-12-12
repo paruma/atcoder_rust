@@ -3,9 +3,20 @@
 fn main() {
     input! {
         n: usize,
-        xs: [i64; n],
+        f: [Usize1; n],
     }
-    let ans = -2_i64;
+
+    let d = Doubling::new(&f, n);
+
+    let f2 = (0..n).map(|i| d.eval(n, i)).collect_vec();
+
+    let ans = f2
+        .iter()
+        .copied()
+        .counts()
+        .values()
+        .map(|c| c * (c - 1) / 2)
+        .sum::<usize>();
     println!("{}", ans);
 }
 
@@ -138,3 +149,64 @@ pub mod print_util {
 // ====== snippet ======
 // 使用したテンプレート・スニペットの公開元:
 // https://github.com/paruma/atcoder_rust
+use doubling::*;
+#[allow(clippy::module_inception)]
+pub mod doubling {
+    #[derive(Clone, Debug)]
+    pub struct Doubling {
+        n: usize,
+        log: usize,
+        dp: Vec<Vec<usize>>,
+    }
+
+    impl Doubling {
+        /// doubling 前処理の構築をする。
+        ///
+        /// # Arguments
+        /// * `f` - 各頂点の遷移先
+        /// * `k` - 合成回数の最大値 (`k>=1`)
+        ///
+        /// # 計算量
+        /// O(n log k) (n = f.len())
+        pub fn new(f: &[usize], k: usize) -> Doubling {
+            let n = f.len();
+            // k を2進展開したときの桁数
+            let log = (usize::BITS - k.leading_zeros()) as usize;
+            // dp[i][x] = (f の 2^i 回合成)(x)
+            let mut dp = vec![vec![0; n]; log];
+            if k >= 1 {
+                dp[0] = f.to_vec();
+            }
+            for i in 1..log {
+                for x in 0..n {
+                    let fp = &dp[i - 1];
+                    dp[i][x] = fp[fp[x]];
+                }
+            }
+
+            Doubling { n, log, dp }
+        }
+
+        /// `(f の k 回合成)(x)` を求める。
+        ///
+        /// # 計算量
+        /// O(log k)
+        pub fn eval(&self, k: usize, x: usize) -> usize {
+            assert!((0..self.n).contains(&x));
+            assert!(k < (1 << self.log));
+
+            if k == 0 {
+                return x;
+            }
+            let k_bits = (usize::BITS - k.leading_zeros()) as usize;
+
+            self.dp
+                .iter()
+                .enumerate()
+                .take(k_bits)
+                .filter(|(i, _)| (k >> i) & 1 == 1)
+                .map(|(_, fp)| fp)
+                .fold(x, |acc, fp| fp[acc])
+        }
+    }
+}
