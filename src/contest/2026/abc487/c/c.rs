@@ -10,16 +10,16 @@ fn main() {
     let xss_ref = &xss;
     let res = bfs_arbitrary(
         bounds,
-        |pos| {
-            pos.around4_pos_iter().filter(move |next| {
+        |cur| {
+            cur.around4_pos_iter().filter(move |next| {
                 if !bounds.in_range(*next) {
                     return false;
                 }
 
-                let cur_val = xss_ref[pos];
+                let cur_val = xss_ref[cur];
                 let next_val = xss_ref[*next];
 
-                if (pos.x + pos.y) % 2 == 0 {
+                if (cur.x + cur.y) % 2 == 0 {
                     next_val < cur_val
                 } else {
                     next_val > cur_val
