@@ -63,13 +63,10 @@
         "--message-format=json",
         "--all-targets"
     ],
-    "rust-analyzer.check.overrideCommand": [
-        "cargo",
-        "clippy",
-        "--workspace",
-        "--message-format=json",
-        "--all-targets"
-    ],
+    "rust-analyzer.check.command": "clippy",
+    "rust-analyzer.check.workspace": false,
+    "rust-analyzer.check.allTargets": true,
+    "files.autoSaveDelay": 300,
     "rust-analyzer.diagnostics.disabled": [
         "unlinked-file"
     ],
