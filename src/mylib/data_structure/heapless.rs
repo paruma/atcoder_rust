@@ -6,7 +6,7 @@ pub mod mod_heapless {
     use std::fmt;
     use std::hash::{Hash, Hasher};
     use std::mem::{self, MaybeUninit};
-    use std::ops::{Deref, DerefMut};
+    use std::ops::{Deref, DerefMut, Index};
     use std::{ptr, slice};
 
     /// 最大 `N` 個の要素をインラインに保持する可変長配列。
@@ -15,6 +15,15 @@ pub mod mod_heapless {
         buf: [MaybeUninit<T>; N],
         len: usize,
     }
+
+    /// 最大 2 個の要素を保持する可変長配列。
+    pub type HeaplessVec2<T> = HeaplessVec<T, 2>;
+    /// 最大 3 個の要素を保持する可変長配列。
+    pub type HeaplessVec3<T> = HeaplessVec<T, 3>;
+    /// 最大 4 個の要素を保持する可変長配列。
+    pub type HeaplessVec4<T> = HeaplessVec<T, 4>;
+    /// 最大 5 個の要素を保持する可変長配列。
+    pub type HeaplessVec5<T> = HeaplessVec<T, 5>;
 
     impl<T, const N: usize> HeaplessVec<T, N> {
         /// 空の配列を作る。`O(1)`。
@@ -212,6 +221,15 @@ pub mod mod_heapless {
         entries: HeaplessVec<(K, V), N>,
     }
 
+    /// 最大 2 組のキーと値を保持する線形探索マップ。
+    pub type HeaplessLinearMap2<K, V> = HeaplessLinearMap<K, V, 2>;
+    /// 最大 3 組のキーと値を保持する線形探索マップ。
+    pub type HeaplessLinearMap3<K, V> = HeaplessLinearMap<K, V, 3>;
+    /// 最大 4 組のキーと値を保持する線形探索マップ。
+    pub type HeaplessLinearMap4<K, V> = HeaplessLinearMap<K, V, 4>;
+    /// 最大 5 組のキーと値を保持する線形探索マップ。
+    pub type HeaplessLinearMap5<K, V> = HeaplessLinearMap<K, V, 5>;
+
     impl<K, V, const N: usize> HeaplessLinearMap<K, V, N> {
         /// 空のマップを作る。`O(1)`。
         pub const fn new() -> Self {
@@ -242,14 +260,31 @@ pub mod mod_heapless {
 
         /// キーと値への共有参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
         pub fn iter(&self) -> impl DoubleEndedIterator<Item = (&K, &V)> + ExactSizeIterator {
-            self.entries.iter().map(|(key, value)| (key, value))
+            self.into_iter()
+        }
+
+        /// キーへの共有参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
+        pub fn keys(&self) -> impl DoubleEndedIterator<Item = &K> + ExactSizeIterator {
+            self.iter().map(|(key, _)| key)
+        }
+
+        /// 値への共有参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
+        pub fn values(&self) -> impl DoubleEndedIterator<Item = &V> + ExactSizeIterator {
+            self.iter().map(|(_, value)| value)
         }
 
         /// キーへの共有参照と値への可変参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
         pub fn iter_mut(
             &mut self,
         ) -> impl DoubleEndedIterator<Item = (&K, &mut V)> + ExactSizeIterator {
-            self.entries.iter_mut().map(|(key, value)| (&*key, value))
+            self.into_iter()
+        }
+
+        /// 値への可変参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
+        pub fn values_mut(
+            &mut self,
+        ) -> impl DoubleEndedIterator<Item = &mut V> + ExactSizeIterator {
+            self.iter_mut().map(|(_, value)| value)
         }
 
         /// 全要素を破棄する。要素数を `L` とし、要素ごとの破棄を定数時間とすると `O(L)`。
@@ -326,6 +361,68 @@ pub mod mod_heapless {
         }
     }
 
+    impl<K: Borrow<Q>, V, Q: Eq + ?Sized, const N: usize> Index<&Q> for HeaplessLinearMap<K, V, N> {
+        type Output = V;
+
+        /// キーに対応する値を参照する。キーがなければパニックする。計算量は `get` と同じ。
+        fn index(&self, key: &Q) -> &V {
+            self.get(key).expect("no entry found for key")
+        }
+    }
+
+    impl<'a, K, V, const N: usize> IntoIterator for &'a HeaplessLinearMap<K, V, N> {
+        type Item = (&'a K, &'a V);
+        type IntoIter = std::iter::Map<slice::Iter<'a, (K, V)>, fn(&'a (K, V)) -> Self::Item>;
+
+        fn into_iter(self) -> Self::IntoIter {
+            self.entries.iter().map(|(key, value)| (key, value))
+        }
+    }
+
+    impl<'a, K, V, const N: usize> IntoIterator for &'a mut HeaplessLinearMap<K, V, N> {
+        type Item = (&'a K, &'a mut V);
+        type IntoIter =
+            std::iter::Map<slice::IterMut<'a, (K, V)>, fn(&'a mut (K, V)) -> Self::Item>;
+
+        fn into_iter(self) -> Self::IntoIter {
+            self.entries.iter_mut().map(|(key, value)| (&*key, value))
+        }
+    }
+
+    /// マップを消費してキーと値を取り出すイテレータ。
+    pub struct HeaplessLinearMapIntoIter<K, V, const N: usize> {
+        entries: HeaplessVec<(K, V), N>,
+    }
+
+    impl<K, V, const N: usize> Iterator for HeaplessLinearMapIntoIter<K, V, N> {
+        type Item = (K, V);
+
+        fn next(&mut self) -> Option<Self::Item> {
+            self.entries.pop()
+        }
+
+        fn size_hint(&self) -> (usize, Option<usize>) {
+            let len = self.entries.len();
+            (len, Some(len))
+        }
+    }
+
+    impl<K, V, const N: usize> ExactSizeIterator for HeaplessLinearMapIntoIter<K, V, N> {}
+
+    impl<K, V, const N: usize> IntoIterator for HeaplessLinearMap<K, V, N> {
+        type Item = (K, V);
+        type IntoIter = HeaplessLinearMapIntoIter<K, V, N>;
+
+        /// 要素数を `L` として、作成は `O(L)`、各要素の取得は `O(1)`。
+        fn into_iter(mut self) -> Self::IntoIter {
+            // 末尾から pop しても iter() と同じ順序になるようにする。
+            self.entries.reverse();
+            HeaplessLinearMapIntoIter {
+                entries: self.entries,
+            }
+        }
+    }
+
     impl<K, V, const N: usize> Default for HeaplessLinearMap<K, V, N> {
         fn default() -> Self {
             Self::new()
@@ -354,6 +451,15 @@ pub mod mod_heapless {
     pub struct HeaplessLinearSet<T, const N: usize> {
         entries: HeaplessLinearMap<T, (), N>,
     }
+
+    /// 最大 2 個の要素を保持する線形探索集合。
+    pub type HeaplessLinearSet2<T> = HeaplessLinearSet<T, 2>;
+    /// 最大 3 個の要素を保持する線形探索集合。
+    pub type HeaplessLinearSet3<T> = HeaplessLinearSet<T, 3>;
+    /// 最大 4 個の要素を保持する線形探索集合。
+    pub type HeaplessLinearSet4<T> = HeaplessLinearSet<T, 4>;
+    /// 最大 5 個の要素を保持する線形探索集合。
+    pub type HeaplessLinearSet5<T> = HeaplessLinearSet<T, 5>;
 
     impl<T, const N: usize> HeaplessLinearSet<T, N> {
         /// 空の集合を作る。`O(1)`。
@@ -385,7 +491,7 @@ pub mod mod_heapless {
 
         /// 要素への共有参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
         pub fn iter(&self) -> impl DoubleEndedIterator<Item = &T> + ExactSizeIterator {
-            self.entries.iter().map(|(value, ())| value)
+            self.entries.keys()
         }
 
         /// 全要素を破棄する。要素数を `L` とし、要素ごとの破棄を定数時間とすると `O(L)`。
@@ -567,6 +673,51 @@ mod tests {
     }
 
     #[test]
+    fn map_index_and_iteration() {
+        let mut map = HeaplessLinearMap::<String, _, 2>::new();
+        map.insert("a".into(), 1).unwrap();
+        map.insert("bb".into(), 2).unwrap();
+        for value in map.values_mut() {
+            *value *= 10;
+        }
+        for (key, value) in &mut map {
+            *value += key.len();
+        }
+        assert_eq!(map["a"], 11);
+        assert_eq!(map["bb"], 22);
+        let mut pairs = Vec::new();
+        for (key, value) in &map {
+            pairs.push((key.clone(), *value));
+        }
+        assert_eq!(pairs, [("a".into(), 11), ("bb".into(), 22)]);
+        assert!(map.into_iter().eq(pairs));
+    }
+
+    #[test]
+    #[should_panic(expected = "no entry found for key")]
+    fn map_index_missing_key() {
+        let map = HeaplessLinearMap::<String, usize, 0>::new();
+        let _ = map["missing"];
+    }
+
+    #[test]
+    fn map_into_iter_drops_remaining_values() {
+        use std::rc::Rc;
+
+        let value = Rc::new(());
+        let mut map = HeaplessLinearMap::<_, _, 2>::new();
+        map.insert(0, Rc::clone(&value)).unwrap();
+        map.insert(1, Rc::clone(&value)).unwrap();
+        let mut iter = map.into_iter();
+        let first = iter.next().unwrap();
+        assert_eq!(iter.len(), 1);
+        drop(iter);
+        assert_eq!(Rc::strong_count(&value), 2);
+        drop(first);
+        assert_eq!(Rc::strong_count(&value), 1);
+    }
+
+    #[test]
     fn map_updates_existing_keys_at_capacity() {
         let mut map = HeaplessLinearMap::<_, _, 2>::default();
         assert_eq!(map.capacity(), 2);
@@ -584,6 +735,8 @@ mod tests {
         for (_, value) in map.iter_mut() {
             *value += 1;
         }
+        assert!(map.keys().map(String::as_str).eq(["a", "b"]));
+        assert!(map.values().rev().copied().eq([6, 4]));
 
         let mut reversed = HeaplessLinearMap::new();
         assert_eq!(reversed.insert(String::from("b"), 6), Ok(None));
