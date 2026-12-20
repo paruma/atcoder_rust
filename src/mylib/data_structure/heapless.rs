@@ -258,9 +258,16 @@ pub mod mod_heapless {
             self.entries.is_full()
         }
 
-        /// キーと値への共有参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
+        /// 挿入順にキーと値への共有参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
         pub fn iter(&self) -> impl DoubleEndedIterator<Item = (&K, &V)> + ExactSizeIterator {
             self.into_iter()
+        }
+
+        /// 挿入順に 0 から数えて `n` 番目のキーと値への共有参照を返す。範囲外なら `None` を返す。計算量は `O(1)`。
+        ///
+        /// 既存のキーの値を更新しても位置は変わらない。削除したキーを再挿入すると末尾に入る。
+        pub fn nth_entry(&self, n: usize) -> Option<(&K, &V)> {
+            self.entries.get(n).map(|(key, value)| (key, value))
         }
 
         /// キーへの共有参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
@@ -349,14 +356,14 @@ pub mod mod_heapless {
 
         /// キーに対応する要素を取り出して値を返す。キーがなければ `None` を返す。
         ///
-        /// 空いた位置を末尾の要素で埋めるため、反復順序が変わることがある。
+        /// 後続の要素を前に詰め、残った要素の挿入順を保つ。
         /// 要素数を `L` とし、キーの比較と破棄を定数時間とすると最悪 `O(L)`。
         pub fn remove<Q: Eq + ?Sized>(&mut self, key: &Q) -> Option<V>
         where
             K: Borrow<Q>,
         {
             let index = self.position(key)?;
-            let (_, value) = self.entries.swap_remove(index);
+            let (_, value) = self.entries.remove(index);
             Some(value)
         }
     }
@@ -489,7 +496,7 @@ pub mod mod_heapless {
             self.entries.is_full()
         }
 
-        /// 要素への共有参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
+        /// 挿入順に要素への共有参照を返すイテレータを作る。作成と各要素の取得は `O(1)`。
         pub fn iter(&self) -> impl DoubleEndedIterator<Item = &T> + ExactSizeIterator {
             self.entries.keys()
         }
@@ -525,7 +532,7 @@ pub mod mod_heapless {
 
         /// 要素を削除し、削除できたときに `true` を返す。
         ///
-        /// 空いた位置を末尾の要素で埋めるため、反復順序が変わることがある。
+        /// 後続の要素を前に詰め、残った要素の挿入順を保つ。
         /// 要素数を `L` とし、要素の比較と破棄を定数時間とすると最悪 `O(L)`。
         pub fn remove<Q: Eq + ?Sized>(&mut self, value: &Q) -> bool
         where
@@ -715,6 +722,37 @@ mod tests {
         assert_eq!(Rc::strong_count(&value), 2);
         drop(first);
         assert_eq!(Rc::strong_count(&value), 1);
+    }
+
+    #[test]
+    fn map_nth_entry_follows_iteration_order() {
+        let mut map = HeaplessLinearMap::<_, _, 3>::new();
+        assert_eq!(map.nth_entry(0), None);
+        map.insert('b', 1).unwrap();
+        map.insert('a', 2).unwrap();
+        map.insert('c', 3).unwrap();
+        map.insert('a', 4).unwrap();
+        assert_eq!(map.nth_entry(0), Some((&'b', &1)));
+        assert_eq!(map.nth_entry(1), Some((&'a', &4)));
+        assert_eq!(map.nth_entry(2), Some((&'c', &3)));
+        assert_eq!(map.nth_entry(3), None);
+
+        assert_eq!(map.remove(&'b'), Some(1));
+        assert_eq!(map.nth_entry(0), Some((&'a', &4)));
+        assert_eq!(map.nth_entry(1), Some((&'c', &3)));
+        assert_eq!(map.nth_entry(2), None);
+        map.insert('b', 5).unwrap();
+        assert!(map.keys().copied().eq(['a', 'c', 'b']));
+    }
+
+    #[test]
+    fn set_remove_preserves_insertion_order() {
+        let mut set = HeaplessLinearSet::<_, 4>::new();
+        for value in [3, 1, 4, 2] {
+            set.insert(value).unwrap();
+        }
+        assert!(set.remove(&1));
+        assert!(set.iter().copied().eq([3, 4, 2]));
     }
 
     #[test]
