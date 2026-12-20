@@ -45,32 +45,62 @@ pub mod modint_to_rational {
     use num_rational::Rational64;
 
     pub trait ToRational {
+        /// modint を分数の形に復元する。デバッグ用。
+        ///
+        /// 法を `m` とする。`m >= 3` のとき、復元の上限を `B = floor(sqrt((m - 1) / 2))` とする。
+        /// `m = 998244353` のとき、`B = 22341` となる。
+        ///
+        /// 分子の絶対値と分母がともに `B` 以下で、分母が法と互いに素な
+        /// 既約分数を返す。該当する分数がなければ `None` を返す。
+        /// 元の分数が範囲外の場合、同じ剰余を持つ別の分数が返ることがある。
+        ///
+        /// 時間計算量は `O(log m)`。
         fn to_rational(&self) -> Option<Rational64>;
         fn to_rational_str(&self) -> String {
             self.to_rational()
                 .map(|x| x.to_string())
                 .unwrap_or("cannot reconstruct".to_string())
         }
+
+        /// 復元した分数に小数点以下4桁の近似値を添えて `5/12 (0.4167)` のように表示する。
+        ///
+        /// 復元できない場合は `cannot reconstruct` を返す。
+        fn to_pretty_str(&self) -> String {
+            self.to_rational()
+                .map(|x| {
+                    let decimal = *x.numer() as f64 / *x.denom() as f64;
+                    format!("{x} ({decimal:.4})")
+                })
+                .unwrap_or_else(|| "cannot reconstruct".to_string())
+        }
     }
 
     impl<M: ModIntBase> ToRational for M {
-        /// modint を分数の形に復元する。デバッグ用。
-        ///
-        /// 注意: 1000 * 2000 = 2*10^6 の計算をしている
         fn to_rational(&self) -> Option<Rational64> {
             if self.val() == 0 {
                 return Some(Rational64::new(0, 1));
             }
 
-            for denom in 1..1000 {
-                let denom_inv = Self::new(denom).inv();
-                for numer in -1000..1000 {
-                    if *self == denom_inv * Self::new(numer) {
-                        return Some(Rational64::new(numer, denom));
-                    }
-                }
+            let m = i64::from(Self::modulus());
+            // 2 * bound^2 < m なので、範囲内の2つの分数が合同なら交差積の差は 0。
+            let bound = ((m - 1) / 2).isqrt();
+
+            // 拡張ユークリッド互除法で numer ≡ self * denom (mod m) を保つ。
+            // 余りが初めて bound 以下になったときの係数が分母の候補になる。
+            let (mut prev_numer, mut numer) = (m, i64::from(self.val()));
+            let (mut prev_denom, mut denom) = (0, 1);
+            while numer > bound {
+                let q = prev_numer / numer;
+                (prev_numer, numer) = (numer, prev_numer % numer);
+                (prev_denom, denom) = (denom, prev_denom - q * denom);
             }
-            None
+            if denom.abs() > bound {
+                return None;
+            }
+
+            // 合成数を法とするとき、約分すると合同式が成立しなくなる場合がある。
+            let x = Rational64::new(numer, denom);
+            (*x.denom() == denom.abs()).then_some(x)
         }
     }
 }
@@ -185,9 +215,53 @@ mod tests {
 
         sub(
             Mint::new(100000) / Mint::new(654321),
-            None,
-            "cannot reconstruct".to_string(),
+            Some(Rational64::new(18523, 11393)),
+            "18523/11393".to_string(),
         );
+
+        sub(Mint::new(22342), None, "cannot reconstruct".to_string());
+    }
+
+    #[test]
+    fn test_to_rational_bound() {
+        use ac_library::ModInt998244353 as Mint;
+
+        for (a, b) in [(22341, 1), (-22341, 22340), (22340, 22341), (1, 22341)] {
+            let x = Mint::new(a) / Mint::new(b);
+            assert_eq!(x.to_rational(), Some(Rational64::new(a, b)));
+        }
+    }
+
+    #[test]
+    fn test_to_rational_small_moduli() {
+        use super::dynamic_mod_int::DynMint4 as Mint;
+
+        for m in 3_i64..=100 {
+            Mint::set_modulus(m as u32);
+            let bound = ((m - 1) / 2).isqrt();
+            for x in 0..m {
+                let expected = (1..=bound).find_map(|b| {
+                    (-bound..=bound).find_map(|a| {
+                        let r = Rational64::new(a, b);
+                        ((x * b - a) % m == 0 && *r.denom() == b).then_some(r)
+                    })
+                });
+                assert_eq!(Mint::new(x).to_rational(), expected, "m={m}, x={x}");
+            }
+        }
+    }
+
+    #[test]
+    fn test_to_pretty_str() {
+        use ac_library::ModInt998244353 as Mint;
+
+        let x = Mint::new(5) / Mint::new(12);
+        assert_eq!(x.to_pretty_str(), "5/12 (0.4167)");
+        assert_eq!((-x).to_pretty_str(), "-5/12 (-0.4167)");
+        assert_eq!(Mint::new(4).to_pretty_str(), "4 (4.0000)");
+        assert_eq!(Mint::new(0).to_pretty_str(), "0 (0.0000)");
+        assert_eq!(Mint::new(1000).to_pretty_str(), "1000 (1000.0000)");
+        assert_eq!(Mint::new(22342).to_pretty_str(), "cannot reconstruct");
     }
 
     #[test]
