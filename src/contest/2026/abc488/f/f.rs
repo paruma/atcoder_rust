@@ -1,5 +1,3 @@
-// 問題文と制約は読みましたか？
-// #[fastout]
 fn main() {
     input! {
         n: usize,
@@ -30,8 +28,6 @@ fn main() {
                     Mint::new(0)
                 } else {
                     let cnt = cnts1[x];
-                    let tmp = Mint::new(2).inv().pow(cnt);
-                    // lg!(tmp.to_rational_str());
                     Mint::new(2).inv().pow(cnt)
                 }
             })
@@ -58,20 +54,10 @@ fn main() {
             .map(|(a, b)| if a == b { ps[a] } else { ps[a] * ps[b] })
             .sum::<Mint>();
         let term7 = ps.iter().copied().map(|p| p - p * p).sum::<Mint>();
-        // lg!(term5.to_rational_str());
-        // lg!(term6.to_rational_str());
         term5 - term6 + term7
     };
 
-    // lg!(term1.to_rational_str());
-    // lg!(term3.to_rational_str());
-    // lg!(term4.to_rational_str());
-    // let test = Mint::new(2 * n) - term2;
-
-    // lg!(test.to_rational_str());
-
     let ans = term1 - term2 - term3 + term4;
-    // lg!(ans.to_rational_str());
     println!("{}", ans);
 }
 
