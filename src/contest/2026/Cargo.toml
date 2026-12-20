@@ -1446,183 +1446,183 @@ cli_test_dir = { workspace = true }
 # name = "abc480_e"
 # path = "abc480/e/e.rs"
 
-[[bin]]
-name = "abc480_f"
-path = "abc480/f/f.rs"
+# [[bin]]
+# name = "abc480_f"
+# path = "abc480/f/f.rs"
 
-[[bin]]
-name = "abc480_g"
-path = "abc480/g/g.rs"
+# [[bin]]
+# name = "abc480_g"
+# path = "abc480/g/g.rs"
 
-[[bin]]
-name = "abc481_a"
-path = "abc481/a/a.rs"
+# [[bin]]
+# name = "abc481_a"
+# path = "abc481/a/a.rs"
 
-[[bin]]
-name = "abc481_b"
-path = "abc481/b/b.rs"
+# [[bin]]
+# name = "abc481_b"
+# path = "abc481/b/b.rs"
 
-[[bin]]
-name = "abc481_c"
-path = "abc481/c/c.rs"
+# [[bin]]
+# name = "abc481_c"
+# path = "abc481/c/c.rs"
 
-[[bin]]
-name = "abc481_d"
-path = "abc481/d/d.rs"
+# [[bin]]
+# name = "abc481_d"
+# path = "abc481/d/d.rs"
 
-[[bin]]
-name = "abc481_e"
-path = "abc481/e/e.rs"
+# [[bin]]
+# name = "abc481_e"
+# path = "abc481/e/e.rs"
 
-[[bin]]
-name = "abc481_f"
-path = "abc481/f/f.rs"
+# [[bin]]
+# name = "abc481_f"
+# path = "abc481/f/f.rs"
 
-[[bin]]
-name = "abc481_g"
-path = "abc481/g/g.rs"
+# [[bin]]
+# name = "abc481_g"
+# path = "abc481/g/g.rs"
 
-[[bin]]
-name = "abc482_a"
-path = "abc482/a/a.rs"
+# [[bin]]
+# name = "abc482_a"
+# path = "abc482/a/a.rs"
 
-[[bin]]
-name = "abc482_b"
-path = "abc482/b/b.rs"
+# [[bin]]
+# name = "abc482_b"
+# path = "abc482/b/b.rs"
 
-[[bin]]
-name = "abc482_c"
-path = "abc482/c/c.rs"
+# [[bin]]
+# name = "abc482_c"
+# path = "abc482/c/c.rs"
 
-[[bin]]
-name = "abc482_d"
-path = "abc482/d/d.rs"
+# [[bin]]
+# name = "abc482_d"
+# path = "abc482/d/d.rs"
 
-[[bin]]
-name = "abc482_e"
-path = "abc482/e/e.rs"
+# [[bin]]
+# name = "abc482_e"
+# path = "abc482/e/e.rs"
 
-[[bin]]
-name = "abc482_f"
-path = "abc482/f/f.rs"
+# [[bin]]
+# name = "abc482_f"
+# path = "abc482/f/f.rs"
 
-[[bin]]
-name = "abc482_g"
-path = "abc482/g/g.rs"
+# [[bin]]
+# name = "abc482_g"
+# path = "abc482/g/g.rs"
 
-[[bin]]
-name = "abc483_a"
-path = "abc483/a/a.rs"
+# [[bin]]
+# name = "abc483_a"
+# path = "abc483/a/a.rs"
 
-[[bin]]
-name = "abc483_b"
-path = "abc483/b/b.rs"
+# [[bin]]
+# name = "abc483_b"
+# path = "abc483/b/b.rs"
 
-[[bin]]
-name = "abc483_c"
-path = "abc483/c/c.rs"
+# [[bin]]
+# name = "abc483_c"
+# path = "abc483/c/c.rs"
 
-[[bin]]
-name = "abc483_d"
-path = "abc483/d/d.rs"
+# [[bin]]
+# name = "abc483_d"
+# path = "abc483/d/d.rs"
 
-[[bin]]
-name = "abc483_e"
-path = "abc483/e/e.rs"
+# [[bin]]
+# name = "abc483_e"
+# path = "abc483/e/e.rs"
 
-[[bin]]
-name = "abc483_f"
-path = "abc483/f/f.rs"
+# [[bin]]
+# name = "abc483_f"
+# path = "abc483/f/f.rs"
 
-[[bin]]
-name = "abc483_g"
-path = "abc483/g/g.rs"
-
-
-[[bin]]
-name = "abc484_a"
-path = "abc484/a/a.rs"
-
-[[bin]]
-name = "abc484_b"
-path = "abc484/b/b.rs"
-
-[[bin]]
-name = "abc484_c"
-path = "abc484/c/c.rs"
-
-[[bin]]
-name = "abc484_d"
-path = "abc484/d/d.rs"
-
-[[bin]]
-name = "abc484_e"
-path = "abc484/e/e.rs"
-
-[[bin]]
-name = "abc484_f"
-path = "abc484/f/f.rs"
-
-[[bin]]
-name = "abc484_g"
-path = "abc484/g/g.rs"
-
-[[bin]]
-name = "abc485_a"
-path = "abc485/a/a.rs"
-
-[[bin]]
-name = "abc485_b"
-path = "abc485/b/b.rs"
-
-[[bin]]
-name = "abc485_c"
-path = "abc485/c/c.rs"
-
-[[bin]]
-name = "abc485_d"
-path = "abc485/d/d.rs"
-
-[[bin]]
-name = "abc485_e"
-path = "abc485/e/e.rs"
-
-[[bin]]
-name = "abc485_f"
-path = "abc485/f/f.rs"
-
-[[bin]]
-name = "abc485_g"
-path = "abc485/g/g.rs"
+# [[bin]]
+# name = "abc483_g"
+# path = "abc483/g/g.rs"
 
 
-[[bin]]
-name = "abc486_a"
-path = "abc486/a/a.rs"
+# [[bin]]
+# name = "abc484_a"
+# path = "abc484/a/a.rs"
 
-[[bin]]
-name = "abc486_b"
-path = "abc486/b/b.rs"
+# [[bin]]
+# name = "abc484_b"
+# path = "abc484/b/b.rs"
 
-[[bin]]
-name = "abc486_c"
-path = "abc486/c/c.rs"
+# [[bin]]
+# name = "abc484_c"
+# path = "abc484/c/c.rs"
 
-[[bin]]
-name = "abc486_d"
-path = "abc486/d/d.rs"
+# [[bin]]
+# name = "abc484_d"
+# path = "abc484/d/d.rs"
 
-[[bin]]
-name = "abc486_e"
-path = "abc486/e/e.rs"
+# [[bin]]
+# name = "abc484_e"
+# path = "abc484/e/e.rs"
 
-[[bin]]
-name = "abc486_f"
-path = "abc486/f/f.rs"
+# [[bin]]
+# name = "abc484_f"
+# path = "abc484/f/f.rs"
 
-[[bin]]
-name = "abc486_g"
-path = "abc486/g/g.rs"
+# [[bin]]
+# name = "abc484_g"
+# path = "abc484/g/g.rs"
+
+# [[bin]]
+# name = "abc485_a"
+# path = "abc485/a/a.rs"
+
+# [[bin]]
+# name = "abc485_b"
+# path = "abc485/b/b.rs"
+
+# [[bin]]
+# name = "abc485_c"
+# path = "abc485/c/c.rs"
+
+# [[bin]]
+# name = "abc485_d"
+# path = "abc485/d/d.rs"
+
+# [[bin]]
+# name = "abc485_e"
+# path = "abc485/e/e.rs"
+
+# [[bin]]
+# name = "abc485_f"
+# path = "abc485/f/f.rs"
+
+# [[bin]]
+# name = "abc485_g"
+# path = "abc485/g/g.rs"
+
+
+# [[bin]]
+# name = "abc486_a"
+# path = "abc486/a/a.rs"
+
+# [[bin]]
+# name = "abc486_b"
+# path = "abc486/b/b.rs"
+
+# [[bin]]
+# name = "abc486_c"
+# path = "abc486/c/c.rs"
+
+# [[bin]]
+# name = "abc486_d"
+# path = "abc486/d/d.rs"
+
+# [[bin]]
+# name = "abc486_e"
+# path = "abc486/e/e.rs"
+
+# [[bin]]
+# name = "abc486_f"
+# path = "abc486/f/f.rs"
+
+# [[bin]]
+# name = "abc486_g"
+# path = "abc486/g/g.rs"
 
 [[bin]]
 name = "abc487_a"
@@ -1655,28 +1655,27 @@ path = "abc487/g/g.rs"
 [[bin]]
 name = "abc488_a"
 path = "abc488/a/a.rs"
-        
+
 [[bin]]
 name = "abc488_b"
 path = "abc488/b/b.rs"
-        
+
 [[bin]]
 name = "abc488_c"
 path = "abc488/c/c.rs"
-        
+
 [[bin]]
 name = "abc488_d"
 path = "abc488/d/d.rs"
-        
+
 [[bin]]
 name = "abc488_e"
 path = "abc488/e/e.rs"
-        
+
 [[bin]]
 name = "abc488_f"
 path = "abc488/f/f.rs"
-        
+
 [[bin]]
 name = "abc488_g"
 path = "abc488/g/g.rs"
-        
