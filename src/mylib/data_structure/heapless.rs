@@ -501,6 +501,11 @@ pub mod mod_heapless {
             self.entries.keys()
         }
 
+        /// 挿入順に 0 から数えて `n` 番目の要素への共有参照を返す。範囲外なら `None` を返す。計算量は `O(1)`。
+        pub fn nth_entry(&self, n: usize) -> Option<&T> {
+            self.entries.nth_entry(n).map(|(value, ())| value)
+        }
+
         /// 全要素を破棄する。要素数を `L` とし、要素ごとの破棄を定数時間とすると `O(L)`。
         pub fn clear(&mut self) {
             self.entries.clear();
@@ -748,11 +753,18 @@ mod tests {
     #[test]
     fn set_remove_preserves_insertion_order() {
         let mut set = HeaplessLinearSet::<_, 4>::new();
+        assert_eq!(set.nth_entry(0), None);
         for value in [3, 1, 4, 2] {
             set.insert(value).unwrap();
         }
+        assert_eq!(set.nth_entry(0), Some(&3));
+        assert_eq!(set.nth_entry(1), Some(&1));
         assert!(set.remove(&1));
         assert!(set.iter().copied().eq([3, 4, 2]));
+        assert_eq!(set.nth_entry(1), Some(&4));
+        assert_eq!(set.nth_entry(3), None);
+        set.insert(1).unwrap();
+        assert_eq!(set.nth_entry(3), Some(&1));
     }
 
     #[test]
