@@ -28,6 +28,15 @@ source .venv/bin/activate
 source tools/shell.sh
 ```
 
+`q` で問題やコンテストのディレクトリに移動できる。zsh では Tab でコンテスト名と問題名を補完できる。
+
+```sh
+q abc488 f  # どこからでも ABC488 の F 問題へ
+q a         # 同じコンテストの A 問題へ
+q abc488    # ABC488 のディレクトリへ
+q f         # そこから F 問題へ
+```
+
 ## oj でのログイン方法
 
 aclogin を使う。詳細は以下のツイートを参照

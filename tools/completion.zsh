@@ -23,3 +23,23 @@ _exe_completion() {
 
 compdef _ojt ojt
 compdef _exe_completion exe
+
+_atcoder_q() {
+    local dir
+    local -a contests tasks
+    local -i ret=1
+    if (( CURRENT == 2 )); then
+        contests=( ${_ATCODER_TOOLS%/tools}/src/contest/[0-9][0-9][0-9][0-9]/[^_]*(N/:t) )
+        _describe 'コンテスト' contests && ret=0
+        dir=$(_atcoder_contest_dir) || return ret
+    elif (( CURRENT == 3 )); then
+        dir=$(_atcoder_contest_dir "$words[2]") || return 1
+    else
+        return 1
+    fi
+    tasks=( "$dir"/*(N/:t) )
+    _describe '問題' tasks && ret=0
+    return ret
+}
+
+compdef _atcoder_q q

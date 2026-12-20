@@ -16,6 +16,7 @@ export RUST_BACKTRACE=1
 ojt() { python3 "${_ATCODER_TOOLS}/atcoder_tool.py" test "$@"; }
 ojs() { python3 "${_ATCODER_TOOLS}/atcoder_tool.py" submit "$@"; }
 exe() { python3 "${_ATCODER_TOOLS}/atcoder_tool.py" exe "$@"; }
+source "${_ATCODER_TOOLS}/q.sh"
 
 if [ -n "$ZSH_VERSION" ]; then
     source "${_ATCODER_TOOLS}/completion.zsh"
