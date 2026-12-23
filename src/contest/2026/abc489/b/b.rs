@@ -3,9 +3,17 @@
 fn main() {
     input! {
         n: usize,
-        xs: [i64; n],
+        m: usize,
+        abs: [(i64, i64); m],
     }
-    let ans = -2_i64;
+
+    let mut set = HashSet::new();
+
+    for (a, b) in abs {
+        set.insert((a, b));
+        set.insert((b, a));
+    }
+    let ans = set.len() / 2;
     println!("{}", ans);
 }
 
