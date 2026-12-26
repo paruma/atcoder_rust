@@ -1,24 +1,33 @@
-// 問題文と制約は読みましたか？
-// #[fastout]
+// BFS を使った解法
 fn main() {
     input! {
         n: usize,
         xs: [Usize1; n],
     }
 
-    let mut scc = SccGraphWrapper::new(n);
+    let mut indegs = vec![0_i64; n];
 
-    for i in 0..n {
-        scc.add_edge(i, xs[i]);
+    for &to in &xs {
+        indegs[to] += 1;
     }
 
-    let scc_result = scc.scc();
-    let gs = scc_result.groups();
+    let mut open = Queue::new();
 
-    let ans = gs
-        .iter()
-        .map(|g| if g.len() == 1 { 0 } else { g.len() })
-        .sum::<usize>();
+    for v in 0..n {
+        if indegs[v] == 0 {
+            open.push(v);
+        }
+    }
+
+    while let Some(cur) = open.pop() {
+        let next = xs[cur];
+        indegs[next] -= 1;
+        if indegs[next] == 0 {
+            open.push(next);
+        }
+    }
+
+    let ans = indegs.iter().copied().filter(|&d| d > 0).count();
     println!("{}", ans);
 }
 
@@ -151,128 +160,45 @@ pub mod print_util {
 // ====== snippet ======
 // 使用したテンプレート・スニペットの公開元:
 // https://github.com/paruma/atcoder_rust
-use acl_scc::*;
-#[allow(clippy::module_inception)]
-pub mod acl_scc {
-    /// 強連結成分分解 (SCC) を行い、縮約グラフ (DAG) を構築するための構造体
-    #[derive(Clone, Debug)]
-    pub struct SccGraphWrapper {
-        nv: usize,
-        edges: Vec<(usize, usize)>,
+use mod_queue::*;
+pub mod mod_queue {
+    use std::collections::VecDeque;
+
+    #[derive(Clone, Debug, PartialEq, Eq, Hash)]
+    pub struct Queue<T> {
+        raw: VecDeque<T>,
     }
 
-    impl SccGraphWrapper {
-        /// 頂点数 `nv` でグラフを作成する
-        ///
-        /// # Arguments
-        /// * `nv` - 頂点数
-        pub fn new(nv: usize) -> Self {
-            Self { nv, edges: vec![] }
+    impl<T> Queue<T> {
+        pub fn new() -> Self {
+            Queue {
+                raw: VecDeque::new(),
+            }
+        }
+        pub fn push(&mut self, value: T) {
+            self.raw.push_back(value)
         }
 
-        /// 辺 `from -> to` を追加する
-        ///
-        /// # Arguments
-        /// * `from` - 始点
-        /// * `to` - 終点
-        pub fn add_edge(&mut self, from: usize, to: usize) {
-            self.edges.push((from, to));
+        pub fn pop(&mut self) -> Option<T> {
+            self.raw.pop_front()
         }
 
-        /// SCC を実行し、結果を保持する `CondensationGraph` を返す
-        ///
-        /// # Returns
-        /// SCC の結果を含む `CondensationGraph`
-        ///
-        /// # 計算量
-        /// O(V + E)
-        pub fn scc(self) -> CondensationGraph {
-            let mut scc_graph = ac_library::SccGraph::new(self.nv);
-            for &(u, v) in &self.edges {
-                scc_graph.add_edge(u, v);
-            }
-            let groups = scc_graph.scc();
+        pub fn peek(&self) -> Option<&T> {
+            self.raw.front()
+        }
 
-            CondensationGraph {
-                groups,
-                original_edges: self.edges,
-                original_nv: self.nv,
-            }
+        pub fn is_empty(&self) -> bool {
+            self.raw.is_empty()
+        }
+
+        pub fn len(&self) -> usize {
+            self.raw.len()
         }
     }
 
-    /// SCC の結果を保持し、必要に応じて縮約グラフなどを提供する構造体
-    #[derive(Debug, Clone)]
-    pub struct CondensationGraph {
-        /// 強連結成分のリスト (トポロジカル順)
-        groups: Vec<Vec<usize>>,
-        original_edges: Vec<(usize, usize)>,
-        original_nv: usize,
-    }
-
-    impl CondensationGraph {
-        /// 強連結成分のリストを返す (トポロジカル順)
-        pub fn groups(&self) -> &[Vec<usize>] {
-            &self.groups
-        }
-
-        /// 強連結成分の個数 (縮約グラフの頂点数) を返す
-        pub fn group_count(&self) -> usize {
-            self.groups.len()
-        }
-
-        /// 各頂点が属するグループ番号 (0-indexed) への対応表を返す
-        ///
-        /// # Returns
-        /// 戻り値を `v_to_g` としたとき、`v_to_g[v]` は頂点 `v` が属するグループのインデックス
-        ///
-        /// # 計算量
-        /// O(V)
-        pub fn vertex_to_group(&self) -> Vec<usize> {
-            let mut v_to_g = vec![0; self.original_nv];
-            for (i, group) in self.groups.iter().enumerate() {
-                for &v in group {
-                    v_to_g[v] = i;
-                }
-            }
-            v_to_g
-        }
-
-        /// 縮約グラフの辺のリストを返す (重複辺と自己ループは除去される)
-        ///
-        /// # Returns
-        /// 縮約後の頂点 (グループID) 間の辺のリスト
-        ///
-        /// # 計算量
-        /// O(V + E log E)
-        pub fn condensation_edges(&self) -> Vec<(usize, usize)> {
-            let v_to_g = self.vertex_to_group();
-            let mut edges = vec![];
-            for &(u, v) in &self.original_edges {
-                let u_group = v_to_g[u];
-                let v_group = v_to_g[v];
-                if u_group != v_group {
-                    edges.push((u_group, v_group));
-                }
-            }
-            edges.sort_unstable();
-            edges.dedup();
-            edges
-        }
-
-        /// 縮約グラフの隣接リストを返す (重複辺は除去される)
-        ///
-        /// # Returns
-        /// 縮約後の頂点 (グループID) をインデックスとする隣接リスト
-        ///
-        /// # 計算量
-        /// O(V + E log E)
-        pub fn condensation_adj(&self) -> Vec<Vec<usize>> {
-            let mut adj = vec![vec![]; self.group_count()];
-            for (u_g, v_group) in self.condensation_edges() {
-                adj[u_g].push(v_group);
-            }
-            adj
+    impl<T> Default for Queue<T> {
+        fn default() -> Self {
+            Self::new()
         }
     }
 }
